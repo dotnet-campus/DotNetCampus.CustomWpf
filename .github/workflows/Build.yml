@@ -25,7 +25,7 @@ jobs:
         name: WPF_Debug
         path: ./artifacts/packages/Debug/NonShipping
     - name: Push
-      uses: actions/upload-artifact@v1
+      uses: actions/upload-artifact@v4
       with:
         name: WPF_Debug_Nuget
         path: ./CustomWpf/bin
@@ -43,7 +43,7 @@ jobs:
     - name: Pack CustomWPF
       run: dotnet pack CustomWpf --no-build -c Release
     - name: Push
-      uses: actions/upload-artifact@v1
+      uses: actions/upload-artifact@v4
       with:
         name: WPF_Release_Nuget
         path: ./CustomWpf/bin
