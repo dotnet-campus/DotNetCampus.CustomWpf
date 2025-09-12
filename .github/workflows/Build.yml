@@ -5,7 +5,7 @@ on: [push]
 jobs:
   BuildDebug:
 
-    runs-on: [self-hosted, VSPreview]
+    runs-on: windows-latest
 
     steps:
     - uses: actions/checkout@v1
@@ -13,6 +13,15 @@ jobs:
     #   uses: nuget/setup-nuget@v1
     #   with:
     #     nuget-version: '5.x'
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v1
+      with:
+        dotnet-version: |
+          3.1.x
+          6.0.123
+          8.0.x
+          9.0.x
+
     - name: Build
       run: .\build.cmd -pack -ci -configuration Debug -prepareMachine /p:Platform=x86
     - name: Build CustomWPF
@@ -20,30 +29,40 @@ jobs:
     - name: Pack CustomWPF
       run: dotnet pack CustomWpf --no-build
     - name: Push
-      uses: actions/upload-artifact@v1
+      uses: actions/upload-artifact@v4
       with:
         name: WPF_Debug
         path: ./artifacts/packages/Debug/NonShipping
     - name: Push
-      uses: actions/upload-artifact@v1
+      uses: actions/upload-artifact@v4
       with:
         name: WPF_Debug_Nuget
         path: ./CustomWpf/bin
 
   BuildRelease:
 
-    runs-on: [self-hosted, VSPreview]
+    runs-on: windows-latest
 
     steps:
     - uses: actions/checkout@v1
     - name: Build
       run: .\build.cmd -pack -ci -configuration Release -prepareMachine /p:Platform=x86
+
+    - name: Setup .NET
+      uses: actions/setup-dotnet@v1
+      with:
+        dotnet-version: |
+          3.1.x
+          6.0.123
+          8.0.x
+          9.0.x
+
     - name: Build CustomWPF
       run: dotnet build CustomWpf -c Release
     - name: Pack CustomWPF
       run: dotnet pack CustomWpf --no-build -c Release
     - name: Push
-      uses: actions/upload-artifact@v1
+      uses: actions/upload-artifact@v4
       with:
         name: WPF_Release_Nuget
         path: ./CustomWpf/bin
