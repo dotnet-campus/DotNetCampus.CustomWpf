@@ -26,8 +26,7 @@ jobs:
 
   Build:
 
-    runs-on: [self-hosted, VSPreview] # 现在只有私有服务器才能打包成功
-    # runs-on: windows-latest
+    runs-on: windows-latest
 
     steps:
     - uses: actions/checkout@v1
